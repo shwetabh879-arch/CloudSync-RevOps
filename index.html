@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudSync RevOps | Automated SaaS Pricing & Subscription Telemetry</title>
+
+  <!-- Google Tag Manager (Replace GTM-XXXXXXX with your new Container ID) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    header { background: #0f172a; color: #fff; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero { text-align: center; padding: 4.5rem 1.5rem 3rem; max-width: 780px; margin: 0 auto; }
+    .hero h2 { font-size: 2.35rem; margin-bottom: 1rem; color: #0f172a; }
+    .hero p { font-size: 1.1rem; color: #475569; margin-bottom: 2rem; }
+    .toggle-wrap { display: inline-flex; background: #e2e8f0; border-radius: 999px; padding: 4px; margin-bottom: 2.5rem; }
+    .toggle-btn { border: none; background: transparent; padding: 0.5rem 1.25rem; border-radius: 999px; font-weight: 600; cursor: pointer; color: #475569; }
+    .toggle-btn.active { background: #2563eb; color: #fff; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .card.popular { border: 2px solid #2563eb; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .price { font-size: 2rem; font-weight: 700; margin: 1rem 0; color: #0f172a; }
+    .price span { font-size: 0.9rem; font-weight: 400; color: #64748b; }
+    .card ul { list-style: none; margin-bottom: 1.75rem; color: #475569; font-size: 0.95rem; }
+    .card ul li { margin-bottom: 0.5rem; }
+    .btn { width: 100%; padding: 0.75rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; }
+    .btn:hover { background: #1d4ed8; }
+    .trial-section { max-width: 520px; margin: 0 auto 5rem; background: #fff; padding: 2.25rem; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .trial-section h3 { margin-bottom: 0.5rem; font-size: 1.35rem; }
+    .trial-section p { color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    #confirmation { display: none; margin-top: 1rem; padding: 0.85rem; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 600; }
+    footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.875rem; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header>
+    <h1>CloudSync RevOps</h1>
+    <span>Self-Serve SaaS Telemetry Demo</span>
+  </header>
+
+  <section class="hero">
+    <h2>Unify Subscription Billing & Product Usage Data</h2>
+    <p>Real-time revenue attribution, churn alerts, and automated CRM sync for high-growth SaaS teams.</p>
+
+    <div class="toggle-wrap">
+      <button class="toggle-btn active" id="btn-monthly" onclick="setBilling('monthly')">Monthly Billing</button>
+      <button class="toggle-btn" id="btn-annual" onclick="setBilling('annual')">Annual Billing (Save 20%)</button>
+    </div>
+  </section>
+
+  <section class="pricing-grid">
+    <div class="card">
+      <div>
+        <h3>Starter</h3>
+        <p style="color:#64748b;font-size:0.9rem;">For early-stage RevOps teams</p>
+        <div class="price" id="price-starter">₹4,000<span>/mo</span></div>
+        <ul>
+          <li>✓ Up to 5,000 active seats</li>
+          <li>✓ GA4 & CRM webhook sync</li>
+          <li>✓ Standard MRR dashboard</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="selectPlan('Starter', 4000, 38400)">Select Starter</button>
+    </div>
+
+    <div class="card popular">
+      <div>
+        <h3>Growth</h3>
+        <p style="color:#64748b;font-size:0.9rem;">Most popular for scaling B2B SaaS</p>
+        <div class="price" id="price-growth">₹10,000<span>/mo</span></div>
+        <ul>
+          <li>✓ Up to 25,000 active seats</li>
+          <li>✓ Multi-touch UTM attribution</li>
+          <li>✓ Automated dunning & renewal alerts</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="selectPlan('Growth', 10000, 96000)">Select Growth</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Enterprise</h3>
+        <p style="color:#64748b;font-size:0.9rem;">For multi-entity revenue operations</p>
+        <div class="price" id="price-enterprise">₹25,000<span>/mo</span></div>
+        <ul>
+          <li>✓ Unlimited seats & workspaces</li>
+          <li>✓ Custom Snowflake & BigQuery sync</li>
+          <li>✓ Dedicated RevOps architect</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="selectPlan('Enterprise', 25000, 240000)">Select Enterprise</button>
+    </div>
+  </section>
+
+  <section class="trial-section" id="trial-box">
+    <h3>Start Your 14-Day Free Trial</h3>
+    <p>No credit card required. Full telemetry sandbox included.</p>
+
+    <form id="trial-form" onsubmit="submitTrial(event)">
+      <div class="form-group">
+        <label for="selected-plan">Selected Plan</label>
+        <select id="selected-plan" name="plan">
+          <option value="Starter">Starter</option>
+          <option value="Growth" selected>Growth</option>
+          <option value="Enterprise">Enterprise</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="billing-cycle">Billing Cycle</label>
+        <select id="billing-cycle" name="billing">
+          <option value="monthly">Monthly</option>
+          <option value="annual">Annual</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="work-email">Work Email</label>
+        <input type="email" id="work-email" placeholder="you@company.com" required />
+      </div>
+
+      <button type="submit" class="btn">Create Free Trial Account</button>
+    </form>
+
+    <div id="confirmation">Trial workspace provisioned! Check GA4 DebugView for the sign_up event.</div>
+  </section>
+
+  <footer>
+    CloudSync RevOps Portfolio Sandbox • Instrumented with GTM Data Layer & GA4
+  </footer>
+
+  <script>
+    let currentBilling = 'monthly';
+
+    function setBilling(cycle) {
+      currentBilling = cycle;
+      document.getElementById('btn-monthly').classList.toggle('active', cycle === 'monthly');
+      document.getElementById('btn-annual').classList.toggle('active', cycle === 'annual');
+      document.getElementById('billing-cycle').value = cycle;
+
+      document.getElementById('price-starter').innerHTML = cycle === 'monthly' ? '₹4,000<span>/mo</span>' : '₹3,200<span>/mo</span>';
+      document.getElementById('price-growth').innerHTML = cycle === 'monthly' ? '₹10,000<span>/mo</span>' : '₹8,000<span>/mo</span>';
+      document.getElementById('price-enterprise').innerHTML = cycle === 'monthly' ? '₹25,000<span>/mo</span>' : '₹20,000<span>/mo</span>';
+    }
+
+    function selectPlan(planName, monthlyPrice, annualPrice) {
+      const planValue = currentBilling === 'monthly' ? monthlyPrice : annualPrice;
+      document.getElementById('selected-plan').value = planName;
+      document.getElementById('billing-cycle').value = currentBilling;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'select_plan',
+        plan_tier: planName,
+        billing_cycle: currentBilling,
+        currency: 'INR',
+        value: planValue
+      });
+
+      document.getElementById('trial-box').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitTrial(e) {
+      e.preventDefault();
+      const planName = document.getElementById('selected-plan').value;
+      const cycle = document.getElementById('billing-cycle').value;
+
+      const priceMap = {
+        Starter: { monthly: 4000, annual: 38400 },
+        Growth: { monthly: 10000, annual: 96000 },
+        Enterprise: { monthly: 25000, annual: 240000 }
+      };
+      const trialValue = priceMap[planName][cycle];
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'sign_up',
+        method: 'free_trial_form',
+        plan_tier: planName,
+        billing_cycle: cycle,
+        currency: 'INR',
+        value: trialValue
+      });
+
+      document.getElementById('confirmation').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
